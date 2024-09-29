@@ -1,0 +1,22 @@
+# What is a `Scene`?
+
+Brom's `Scene`s were created after noticing a frustrating part of robot simulation:  In most cases, we start to use a robot simulation to test a *specific algorithm*.
+
+For example, we might want to test a new motion planning algorithm. In order to test that algorithm, however, we are asked to build a ton of OTHER things in the simulated world, including:
+- A robot model,
+- A set of objects to populate the world,
+- A joint controllers, and
+- A finite state machine to start and begin tracking the motion plan.
+
+Brom's `Scene`s attempt to solve this problem. For the motion planning scenes, they will:
+- Pre-populate the world with a robot and several objects,
+- Introduce a reasonable tracking controller for you to use, and
+- Build in a simple finite state machine to direct the system.
+
+To give you a taste of what a Scene can be, we will list a few examples.
+
+# Example Scenes
+
+## ShowMeThisModel
+
+This is a special scene that can be used for visualizing simple robots for you.
