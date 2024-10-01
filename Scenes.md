@@ -14,9 +14,3 @@ Brom's `Scene`s attempt to solve this problem. For the motion planning scenes, t
 - Build in a simple finite state machine to direct the system.
 
 To give you a taste of what a Scene can be, we will list a few examples.
-
-# Example Scenes
-
-## ShowMeThisModel
-
-This is a special scene that can be used for visualizing simple robots for you.
