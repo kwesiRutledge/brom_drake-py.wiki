@@ -1,3 +1,10 @@
+# Example Scenes
+
+In case you want to "dive right in" to using scenes, we'll list a few here that you might find interesting/useful:
+- [ShowMeThisModel Scene](https://github.com/kwesiRutledge/brom_drake-py/wiki/Scenes-%E2%80%90-ShowMeThisModel)
+
+Read below for more details on what a `Scene` is and why you might want to use it!
+
 # What is a `Scene`?
 
 Brom's `Scene`s were created after noticing a frustrating part of robot simulation:  In most cases, we start to use a robot simulation to test a *specific algorithm*.
