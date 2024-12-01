@@ -2,6 +2,7 @@
 
 In case you want to "dive right in" to using scenes, we'll list a few here that you might find interesting/useful:
 - [ShowMeThisModel Scene](https://github.com/kwesiRutledge/brom_drake-py/wiki/Scenes-%E2%80%90-ShowMeThisModel)
+- [KinematicMotionPlanning Scenes](https://github.com/kwesiRutledge/brom_drake-py/wiki/Scenes-%E2%80%90-KinematicMotionPlanning)
 
 Read below for more details on what a `Scene` is and why you might want to use it!
 
