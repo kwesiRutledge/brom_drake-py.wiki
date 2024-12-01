@@ -41,7 +41,14 @@ To give you a taste of what a Scene can be, we include many examples for how to 
 
 There are several "types" of scenes. The "type" of scene usually just corresponds to the base class that the scene is based on.
 
-For example, the `ShelfPlanningScene` is based on the `KinematicMotionPlanningScene` class (you can verify this by looking at the code). For ALL scenes of a given type, you can provide the same component/algorithm and it should produce a reasonable simulation. This is the power of organizing the simulations into different "types." 
+For example, the `ShelfPlanningScene` is based on the `KinematicMotionPlanningScene` class. You can verify this by looking at the code:
+```python
+class ShelfPlanningScene(KinematicMotionPlanningScene):
+    def __init__( ... ):
+
+```
+
+For ALL scenes of a given type, you can provide the same component/algorithm and it should produce a reasonable simulation. This is the power of organizing the simulations into different "types." 
 
 For example, you can use the same RRT-planner block in ALL motion planning scenes and it should (eventually) solve your planning problem without having to rewrite any of your code.
 
