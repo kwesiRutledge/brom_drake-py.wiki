@@ -7,7 +7,7 @@ The maintainers have an idea of what is "detailed and useful", but we may miss s
 
 Feature                    |  Code | Results
 :-------------------------:|:-------------------------:|:-------------------------:
-The Diagram Watcher (the `DiagramWatcher` will log + plot all output ports of your `Diagram` automatically) |`add_watcher_and_build()`| ![Creation of Brom Directory](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/BromWatcher0.gif)
+[The Diagram Watcher](https://github.com/kwesiRutledge/brom_drake-py/wiki/DiagramWatcher) (the `DiagramWatcher` will log + plot all output ports of your `Diagram` automatically) |`add_watcher_and_build()`| ![Creation of Brom Directory](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/BromWatcher0.gif)
 The Drake-ify feature (converts your URDF file into a form that Drake can consume) | `drakeify_my_urdf()` | ![Drakeify Example](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/BromDrakeifyURDF0.gif)
 Scenes (Scenes are partially filled Diagrams that you can use to test your own algorithms) | `Scene` | ...
 
