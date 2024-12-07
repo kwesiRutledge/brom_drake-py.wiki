@@ -14,7 +14,25 @@ In this section, we will first describe how a user should interact with the scen
 
 ### How you should use each scene?
 
-TBD
+The recommended method for using the motion planning scenes is to instantiate the scene and then insert your algorithm using the `easy_cast_and_build` method.
+
+For example:
+```python
+scene = ShelfPlanningScene()
+
+# Define your other stuff here...
+
+# To build the scene, we only need to provide a planning function
+# (can come from anywhere, not just a BaseRRTPlanner object)
+diagram, diagram_context = scene.easy_cast_and_build(
+    plan_function,
+    with_watcher=True,
+)
+```
+
+The `plan_function` variable is a function that:
+- Receives as input
+  - `q_start`: An initial joint configuration from which the plan must start.
 
 ### What is going on under the hood?
 
