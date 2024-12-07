@@ -1,3 +1,5 @@
+![A UR10e follows a kinematic motion plan in the Chemistry Lab scene.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/scenes/motion_planning/kinematic/Chem-Lab-Demo.gif)
+
 # Example Scenes
 
 In case you want to "dive right in" to using scenes, we'll list a few here that you might find interesting/useful:
@@ -27,7 +29,7 @@ Brom's `Scene`s were created after noticing a frustrating part of robot simulati
 For example, we might want to test a new motion planning algorithm. In order to test that algorithm, however, we are asked to build a ton of OTHER things in the simulated world, including:
 - A robot model,
 - A set of objects to populate the world,
-- A joint controllers, and
+- A joint controller, and
 - A finite state machine to start and begin tracking the motion plan.
 
 Brom's `Scene`s attempt to solve this problem. For the motion planning scenes, they will:
