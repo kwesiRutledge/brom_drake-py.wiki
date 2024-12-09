@@ -1,3 +1,7 @@
+Short Description | Showing Just The Model | Showing the Model's Collision Geometry
+:-------------------------:|:-------------------------:|:-------------------------:
+Easily "show" a robot or model in your Drake simulation using the `ShowMeThisModel` scene! | ![Brom's ShowMeThisModel scene shows a UR10e easily.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/scenes/debug/show_me_this_model/show_me1.png) | ![Brom's ShowMeThisModel scene shows the collision geometry for a UR10e robot model.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/scenes/debug/show_me_this_model/collision_geometries1.png)
+
 This is a special scene that can be used for visualizing robots for you. You might find it helpful when debugging new robot models.
 
 The value proposition for this scene goes like this: Give the scene (i) your robot model and (ii) a desirable joint positions for the model, and it will give you an easy way to show that model in the Drake simulator.
