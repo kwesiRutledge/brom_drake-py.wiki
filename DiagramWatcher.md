@@ -53,7 +53,7 @@ def add_watcher_and_build(
 - `figure_naming_convention`: This is an enum which describes how the plots will be saved in the `data_dir`. If you choose `FigureNamingConvention.kFlat`, then each figure will be saved in the `data_dir` with a name that describes what it is plotting. If you choose `FigureNamingConvention.kHierarchical`, then the watcher will create a sequence of folders which will organize the plots into directories with descriptive names.
 - `file_format`: This string will allow you to save figures as `png` or `svg` format.
 
-## Advanced Usage
+## `DiagramWatcher`
 
 You can construct a `DiagramWatcher` directly by calling the constructor:
 
