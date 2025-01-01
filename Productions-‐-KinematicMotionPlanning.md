@@ -2,7 +2,7 @@
 
 Brom contains several `KinematicMotionPlanning` Productions. For each of these `Production`s, you can provide your favorite motion planning algorithm and the scene will automatically include your algorithm into the `Production` and simulate how that algorithm would perform in the scenario.
 
-![A UR10e follows a kinematic motion plan in the Chemistry Lab production.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/scenes/motion_planning/kinematic/Chem-Lab-Demo.gif)
+![A UR10e follows a kinematic motion plan in the Chemistry Lab production.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/productions/motion_planning/kinematic/Chem-Lab-Demo.gif)
 
 ## Example
 
