@@ -1,8 +1,8 @@
 ## Summary
 
-Brom contains several `KinematicMotionPlanning` scenes. For each of these scenes, you can provide your favorite motion planning algorithm and the scene will automatically include your algorithm into the scene and simulate how that algorithm would perform in the scenario.
+Brom contains several `KinematicMotionPlanning` Productions. For each of these `Production`s, you can provide your favorite motion planning algorithm and the scene will automatically include your algorithm into the `Production` and simulate how that algorithm would perform in the scenario.
 
-![A UR10e follows a kinematic motion plan in the Chemistry Lab scene.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/scenes/motion_planning/kinematic/Chem-Lab-Demo.gif)
+![A UR10e follows a kinematic motion plan in the Chemistry Lab production.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/scenes/motion_planning/kinematic/Chem-Lab-Demo.gif)
 
 ## Example
 
@@ -10,19 +10,19 @@ TBD
 
 ## How it works?
 
-In this section, we will first describe how a user should interact with the scene (i.e., how you should work with each scene). Then, we will describe what is happening internally with each scene.
+In this section, we will first describe how a user should interact with the production (i.e., how you should work with each production). Then, we will describe what is happening internally with each production.
 
-### How should _I_ use each scene?
+### How should _I_ use each `Production`?
 
-The recommended method for using the motion planning scenes is to instantiate the scene and then insert your algorithm using the `easy_cast_and_build` method.
+The recommended method for using the motion planning scenes is to instantiate the `Production` and then insert your algorithm using the `easy_cast_and_build` method.
 
 For example:
 ```python
-scene = ShelfPlanningScene()
+production = ShelfPlanning1()
 
 # Define your other stuff here...
 
-# To build the scene, we only need to provide a planning function
+# To build the production, we only need to provide a planning function
 # (can come from anywhere, not just a BaseRRTPlanner object)
 diagram, diagram_context = scene.easy_cast_and_build(
     plan_function,
@@ -30,7 +30,7 @@ diagram, diagram_context = scene.easy_cast_and_build(
 )
 ```
 
-The `plan_function` variable is a function that:
+The `plan_function` value is a function that:
 - Receives as input
   - `q_start`: An initial joint configuration from which the plan must start,
   - `q_goal`: The goal joint configuration from which the robot must go, and
@@ -41,7 +41,7 @@ The `plan_function` variable is a function that:
 
 You can make the `plan_function` using any library you want. It doesn't need to be made using `drake` components at all, if you don't want it to be. 😄 
 
-The optional argument, `with_watcher`, is a flag which tells the system whether or not to add a `DiagramWatcher` to the scene. For more information about the `DiagramWatcher`, see [this page](tbd).
+The optional argument, `with_watcher`, is a flag which tells the system whether or not to add a `DiagramWatcher` to the `Production`. For more information about the `DiagramWatcher`, see [this page](https://github.com/kwesiRutledge/brom_drake-py/wiki/DiagramWatcher).
 
 ### What is going on under the hood?
 
