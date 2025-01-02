@@ -6,7 +6,49 @@ Brom contains several `KinematicMotionPlanning` Productions. For each of these `
 
 ## Example
 
-TBD
+Consider the following example:
+
+```python
+    # Create the production
+    production = ChemLab1()
+
+    # Create a planner object which will be used to plan the motion
+    config = RRTConnectPlannerConfig(
+        steering_step_size=0.1,
+        prob_sample_goal=0.30,
+        max_iterations=int(1e4),
+        convergence_threshold=1e-3,
+    )
+    planner2 = RRTConnectPlanner(
+        production.arm,
+        production.plant,
+        production.scene_graph,
+        config=config,
+    )
+
+    # To build the production, we only need to provide a planning function
+    # (can come from anywhere, not just a BaseRRTPlanner object)
+    diagram, diagram_context = production.easy_cast_and_build(
+        planner2.plan,
+        with_watcher=True,
+    )
+
+    print("Simulating...")
+
+    # Simulate the diagram
+    simulator = Simulator(diagram, diagram_context)
+    simulator.set_target_realtime_rate(1.0)
+
+    # Run simulation
+    simulator.Initialize()
+    simulator.AdvanceTo(0.1)
+    planned_trajectory = production.plan_dispenser.planned_trajectory
+    print(f"Expected end time of trajectory: {planned_trajectory.end_time()}")
+    # return
+    simulator.AdvanceTo(planned_trajectory.end_time()+1.0)
+```
+
+This is all that is needed to build and then run our motion planning algorithm (that is `planner2.plan`) in the scene depicted in the .gif above. For the most part, you can swap in ANY of the `Production`s that are built on top of the `OfflineKinematicMotionPlanning` class in this way. Feel free to play around with more examples in the [examples directory](https://github.com/kwesiRutledge/brom_drake-py/tree/main/examples/productions/motion_planning/offline) to get a better sense of how they work!
 
 ## How it works?
 
