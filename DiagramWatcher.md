@@ -8,7 +8,7 @@ The `DiagramWatcher` is a class that can be used to easily log and plot data in 
 
 # Example Usage
 
-A full example is listed in this example, but an example snippet is:
+Full , but an example snippet is:
 ```python
 def main():
 
@@ -38,6 +38,61 @@ for all of the signals that the DiagramWatcher can find*.
 
 To learn more about this type, read about [PortDataTypes](https://drake.mit.edu/pydrake/pydrake.systems.framework.html?highlight=vectorvalued#pydrake.systems.framework.PortDataType) and OutputPort data in Drake's documentation.
 
+### Easily Log Your Diagram's Signals (Under Construction)
+
+It is recommended that you use the convenience function `add_watcher_and_build` to add a `DiagramWatcher` to your diagram.
+
+```python
+# Drake imports
+from pydrake.all import (
+    DiagramBuilder, Simulator,
+)
+# All your other imports
+
+from brom_drake.all import add_watcher_and_build
+
+# Create a diagram builder
+builder = DiagramBuilder()
+
+# Add and connect your systems...
+
+# Add the watcher and build the diagram
+watcher, diagram, diagram_context = add_watcher_and_build(builder)
+
+# Set up simulation
+simulator = Simulator(diagram, diagram_context)
+simulator.set_target_realtime_rate(1.0)
+simulator.set_publish_every_time_step(False)
+
+# Run simulation
+simulator.Initialize()
+simulator.AdvanceTo(15.0)
+
+```
+
+
+What will happen whenever you use this function is that:
+- The `DiagramWatcher` will be created.
+  - It will search through all systems that the `DiagramBuilder` has added.
+  - For each system, the watcher will add a `VectorLogger` to each output port that is a `kVectorValued` port.
+  - The `DiagramWatcher` will connect all loggers to all targeted ports (in the above case, we will target all available output ports).
+- After the simulation is run and the script completes, the watcher will save all data traces for each port in `.png` files. These plots will be in a new `.brom` directory.
+
+### Watching Specific systems
+
+If you only want to watch a specific system, then you can do so by passing in information to the "targets" argument:
+```python
+watcher, _, _ = add_watcher_and_build(
+  builder,
+  targets=[
+    ("system_name", "port_name"),
+    "system_name2",
+  ],
+)
+```
+The above code tells the watcher to watch the port named `port_name` on the system named `system_name`.
+(If you don't know your system's name in Drake, then you can usually find it by using the `get_name()` method.)
+
 # Documentation
 
 ## `add_watcher_and_build`
@@ -61,6 +116,8 @@ def add_watcher_and_build(
 - `plot_arrangement`: This is an enum which describes how the plots are organized in each of the figures. If you choose `PortFigureArrangement.OnePlotPerPort`, then the figure will create a single figure containing ALL dimensions of the VectorValued port. If you choose `PortFigureArrangement.OnePlotPerDim`, then the watcher will save a single figure for each dimension of each port that the `DiagramWatcher` finds.
 - `figure_naming_convention`: This is an enum which describes how the plots will be saved in the `data_dir`. If you choose `FigureNamingConvention.kFlat`, then each figure will be saved in the `data_dir` with a name that describes what it is plotting. If you choose `FigureNamingConvention.kHierarchical`, then the watcher will create a sequence of folders which will organize the plots into directories with descriptive names.
 - `file_format`: This string will allow you to save figures as `png` or `svg` format.
+
+
 
 ## `DiagramWatcher`
 
