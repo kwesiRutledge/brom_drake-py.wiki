@@ -14,7 +14,7 @@ In this section, we will first describe how a user should interact with the prod
 
 ### How should _I_ use each `Production`?
 
-The recommended method for using the motion planning scenes is to instantiate the `Production` and then insert your algorithm using the `easy_cast_and_build` method.
+The recommended method for using the motion planning `Production`s is to instantiate the `Production` and then insert your algorithm using the `easy_cast_and_build` method.
 
 For example:
 ```python
@@ -23,7 +23,6 @@ production = ShelfPlanning1()
 # Define your other stuff here...
 
 # To build the production, we only need to provide a planning function
-# (can come from anywhere, not just a BaseRRTPlanner object)
 diagram, diagram_context = scene.easy_cast_and_build(
     plan_function,
     with_watcher=True,
