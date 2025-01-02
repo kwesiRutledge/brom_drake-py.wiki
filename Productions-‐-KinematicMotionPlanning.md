@@ -27,7 +27,7 @@ Consider the following example:
     )
 
     # To build the production, we only need to provide a planning function
-    # (can come from anywhere, not just a BaseRRTPlanner object)
+    # (can come from anywhere, not just a RRTConnectPlanner object)
     diagram, diagram_context = production.easy_cast_and_build(
         planner2.plan,
         with_watcher=True,
