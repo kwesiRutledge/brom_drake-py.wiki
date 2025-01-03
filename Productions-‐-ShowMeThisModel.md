@@ -2,66 +2,83 @@ Short Description | Showing Just The Model | Showing the Model's Collision Geome
 :-------------------------:|:-------------------------:|:-------------------------:
 Easily "show" a robot or model in your Drake simulation using the `ShowMeThisModel` production! | ![Brom's ShowMeThisModel production shows a UR10e easily.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/productions/debug/show_me_this_model/show_me1.png) | ![Brom's ShowMeThisModel `Production` shows the collision geometry for a UR10e robot model.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/productions/debug/show_me_this_model/collision_geometries1.png)
 
-This is a special scene that can be used for visualizing robots for you. You might find it helpful when debugging new robot models.
+Picture this: You've just started to use Drake and want to show how your favorite URDF looks inside of the Drake simulator at a certain joint configuration. How do you do this?
 
-The value proposition for this scene goes like this: Give the scene,
-1. your robot model and
-2. a desirable joint positions for the model,
-And it will give you an easy way to show that model in the Drake simulator.
+The answer is often: It's complicated.
 
-## How it works?
+That's why we created `ShowMeThisModel`. You can share your robot model and (optionally) a desired joint configuration with this object and it will make it super simple to accomplish your mission!
 
-The suggested method for using the `ShowMeThisModel` function is via a convenience function: `show_me_this_model_in_sim` (details on how to import this are shown below).
-
-One example usage that we include in a later example is this one:
-```
-scene, diagram, diagram_context, simulator = show_me_this_model_in_sim(
-    new_urdf_path,
-    desired_joint_positions=[0.0, 0.0, -np.pi/4.0, 0.0, 0.0, 0.0],
-    time_step=time_step,
-)
-```
-
-In the above segment, we see a couple of things:
-- The required inputs to the function are:
-  - path_to_model: A string describing the location of your robot.
-  - desired_joint_positions: A list describing what position you want each joint to be in.
-- One of the outputs of this function is a `Simulator` object, which is the exact simulator that you should run if you want to see your model.
-
-There are other things to note, as well, but we'll save that for a discussion of the advanced features of this method.
+You might find it helpful when debugging new robot models.
 
 ## Example
 
+You can view multiple examples for this `Production` object in our `examples` directory.
+In the following section, we will also include one example to demonstrate how to use `ShowMeThisModel`.
+
 ```
+from importlib import resources as impresources
+import numpy as np
+from pydrake.systems.analysis import Simulator
+
+#Internal imports
 from brom_drake import robots
 from brom_drake.all import drakeify_my_urdf
-from brom_drake.scenes.debug import show_me_this_model_in_sim
+from brom_drake.scenes import ShowMeThisModel
 
-# Setup
-urdf_file_path = str(
-    impresources.files(robots) / "models/ur/ur10e.urdf"
-)
+def main():
+    # Setup
+    urdf_file_path = str(
+        impresources.files(robots) / "models/ur/ur10e.urdf"
+    )
 
-# Convert the URDF
-new_urdf_path = drakeify_my_urdf(
-    urdf_file_path,
-    overwrite_old_logs=True,
-    log_file_name="drakeify-my-urdf1.log",
-)
+    # Convert the URDF into a format that Drake likes
+    new_urdf_path = drakeify_my_urdf(
+        urdf_file_path,
+        overwrite_old_logs=True,
+        log_file_name="drakeify-my-urdf1.log",
+    )
 
-# Visualize the URDF using the "show-me-this-model" feature
-time_step = 1e-3
-scene, diagram, diagram_context, simulator = show_me_this_model_in_sim(
-    new_urdf_path,
-    desired_joint_positions=[0.0, 0.0, -np.pi/4.0, 0.0, 0.0, 0.0],
-    time_step=time_step,
-)
+    # Visualize the URDF using the "show-me-this-model" feature
+    time_step = 1e-3
+    production = ShowMeThisModel(
+        str(new_urdf_path),
+        with_these_joint_positions=[0.0, 0.0, -np.pi/4.0, 0.0, 0.0, 0.0],
+        time_step=time_step,
+    )
 
-# Set up simulation
-simulator.set_target_realtime_rate(1.0)
-simulator.set_publish_every_time_step(False)
+    # Build Diagram
+    diagram, diagram_context = production.add_cast_and_build()
 
-# Run simulation
-simulator.Initialize()
-simulator.AdvanceTo(15.0)
+    # Set up simulation
+    simulator = Simulator(diagram, diagram_context)
+    simulator.set_target_realtime_rate(1.0)
+    simulator.set_publish_every_time_step(False)
+
+    # Run simulation
+    simulator.Initialize()
+    simulator.AdvanceTo(15.0)
+
+if __name__ == "__main__":
+    main()
 ```
+
+## How it works?
+
+In the above snippet, we see a couple of things:
+- The inputs to the `Production` are:
+  - `path_to_model`: (Required) A string describing the location of the URDF (or other model) that you want to visualize.
+  - `with_these_joint_positions`: (Optional) A list describing what position you want each joint to be in.
+  - `time_step`: (Optional) The time step to use in the `MultibodyPlant` created internally in this `Production`.
+- Once the production is created we can use the normal workflow (i.e., build the `Production` and then use the resulting `Diagram` object in your simulation) to view the robot in the desired joint configuration.
+
+### Note for advanced users
+
+You can add other elements to the scene besides the robot specified by `path_to_model`. After creating the `ShowMeThisModel` object, you will be able to add additional items to its `MultibodyPlant` (it is saved in `production.plant`) and those additional items will appear in the simulation as well. This can be especially helpful if you're trying to observe whether or not a robot is in collision with an object when it is in the configuration `with_these_joint_positions`.
+
+### Showing Collision Geometries
+
+Another helpful feature of `ShowMeThisModel` is the ability to show the collision geometry of the URDF that you're interested in. This can be especially helpful if you have over-approximating cylinders or pill shapes that are meant to act as your collision geometries. If the collision geometry is very different from the visual geometry, then you may want to use this feature to double-check what the collision geometry looks like in a given configuration.
+
+Short Description | Output
+:-------------------------:|:-------------------------:
+Easily "show" a robot or model in your Drake simulation using the `ShowMeThisModel` production! | ![Brom's ShowMeThisModel `Production` shows the collision geometry for a UR10e robot model.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/productions/debug/show_me_this_model/collision_geometries1.png)
