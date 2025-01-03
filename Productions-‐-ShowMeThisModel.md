@@ -82,3 +82,13 @@ Another helpful feature of `ShowMeThisModel` is the ability to show the collisio
 Short Description | Output
 :-------------------------:|:-------------------------:
 Easily "show" a robot or model in your Drake simulation using the `ShowMeThisModel` production! | ![Brom's ShowMeThisModel `Production` shows the collision geometry for a UR10e robot model.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/productions/debug/show_me_this_model/collision_geometries1.png)
+
+To produce a result like the image shown above, simply replace your call to `ShowMeThisModel` with this one:
+```python
+production = ShowMeThisModel(
+    str(new_urdf_path),
+    with_these_joint_positions=[0.0, 0.0, -np.pi/4.0, 0.0, 0.0, 0.0],
+    time_step=time_step,
+    show_collision_geometries=True,
+)
+```
