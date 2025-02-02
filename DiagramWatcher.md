@@ -8,7 +8,7 @@ The `DiagramWatcher` is a class that can be used to easily log and plot data in 
 
 # Example Usage
 
-Full , but an example snippet is:
+A full example is shown in the `examples/watcher` directory of the repository, but a partial example snippet is:
 ```python
 def main():
 
