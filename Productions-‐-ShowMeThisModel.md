@@ -62,6 +62,13 @@ if __name__ == "__main__":
     main()
 ```
 
+The result of this script will be the following simulation:
+
+Short Description | Showing Just The Model 
+:-------------------------:|:-------------------------:
+Easily "show" a robot or model in your Drake simulation using the `ShowMeThisModel` production! | ![Brom's ShowMeThisModel production shows a UR10e easily.](https://github.com/kwesiRutledge/brom_drake-py/blob/main/promo/productions/debug/show_me_this_model/show_me1.png) 
+
+
 ## How it works?
 
 In the above snippet, we see a couple of things:
