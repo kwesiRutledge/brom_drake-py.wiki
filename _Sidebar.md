@@ -7,4 +7,5 @@
       2. [`KinematicMotionPlanning` Production](https://github.com/kwesiRutledge/brom_drake-py/wiki/Productions-%E2%80%90-KinematicMotionPlanning)
       3. [`DemonstrateStaticGrasp` Production](https://github.com/kwesiRutledge/brom_drake-py/wiki/Productions-%E2%80%90-ShowMeThisStaticGrasp)
 3. Documentation
-   1. [ShowMeThisModel](https://github.com/kwesiRutledge/brom_drake-py/wiki/ShowMeThisModel-Documentation)
+   1. [drakeify_my_urdf](https://github.com/kwesiRutledge/brom_drake-py/wiki/Documentation-%E2%80%90-drakeify_my_urdf)
+   2. [ShowMeThisModel](https://github.com/kwesiRutledge/brom_drake-py/wiki/ShowMeThisModel-Documentation)
