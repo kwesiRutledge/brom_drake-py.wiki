@@ -1,3 +1,5 @@
+> Note: This wiki is no longer being maintained. The documentation for `brom_drake_py` has been moved here: [[GitHub](https://kwesirutledge.github.io/brom_drake-py/)]. This wiki will be deleted on or after July 15th, 2026.
+
 Brom is a helper library for the Drake robotics simulation and verification toolbox.
 
 This Wiki is meant to explain all of the features of Brom in a way that is more detailed and useful than what we can show in a single README.
